@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ResourceHub · 综合资源聚合站</title>
+<meta name="description" content="精选全网优质资源：编程开发、AI工具、开源项目、设计素材、学习文档、实用工具一站式聚合平台。" />
+<style>
+:root {
+    --bg: #0f0f1e;
+    --bg-2: #15152b;
+    --surface: rgba(255, 255, 255, 0.04);
+    --surface-hover: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.1);
+    --border-2: rgba(139, 92, 246, 0.25);
+    --text: #f0f0f5;
+    --text-dim: #a0a0c0;
+    --text-muted: #6b6b8a;
+    --primary: #8b5cf6;
+    --primary-2: #ec4899;
+    --primary-3: #06b6d4;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --gradient: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #06b6d4 100%);
+    --radius: 14px;
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.orbs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.orb {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.25;
+    animation: float 25s infinite ease-in-out;
+}
+.orb-p { background: #8b5cf6; top: -10%; left: -10%; }
+.orb-r { background: #ec4899; top: 30%; right: -10%; animation-delay: -8s; }
+.orb-c { background: #06b6d4; bottom: -10%; left: 30%; animation-delay: -15s; }
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(100px, -60px) scale(1.08); }
+    66% { transform: translate(-80px, 50px) scale(0.95); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===== HEADER ===== */
+header {
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(15, 15, 30, 0.75);
+    border-bottom: 1px solid var(--border);
+}
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--text);
+}
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+}
+.logo-text span {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    align-items: center;
+}
+.nav-links a {
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+.nav-links a:hover {
+    color: var(--text);
+    background: var(--surface);
+}
+
+/* ===== HERO ===== */
+.hero {
+    padding: 80px 0 60px;
+    text-align: center;
+}
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: #b7a8ff;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+.badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 10px var(--success);
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+h1 .grad {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 700px;
+    margin: 0 auto 32px;
+}
+
+/* ===== SEARCH ===== */
+.search-box {
+    max-width: 640px;
+    margin: 0 auto 24px;
+    position: relative;
+}
+.search-box input {
+    width: 100%;
+    padding: 16px 22px;
+    font-size: 15px;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: all 0.25s;
+    font-family: inherit;
+}
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+}
+.search-box input::placeholder { color: var(--text-muted); }
+.search-icon {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 18px;
+    pointer-events: none;
+}
+
+/* ===== STATS ===== */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 680px;
+    margin: 48px auto 0;
+}
+.stat {
+    padding: 20px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    transition: all 0.25s;
+}
+.stat:hover {
+    transform: translateY(-3px);
+    background: var(--surface-hover);
+    border-color: rgba(139, 92, 246, 0.3);
+}
+.stat-num {
+    font-size: 26px;
+    font-weight: 800;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ===== CATEGORY TABS ===== */
+.section-title {
+    text-align: center;
+    margin: 60px 0 28px;
+}
+.section-title h2 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+.section-title p {
+    color: var(--text-dim);
+    font-size: 15px;
+}
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+.filter-btn {
+    padding: 9px 18px;
+    border-radius: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+.filter-btn:hover {
+    color: var(--text);
+    border-color: rgba(139, 92, 246, 0.4);
+    background: rgba(139, 92, 246, 0.08);
+}
+.filter-btn.active {
+    background: var(--gradient);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+}
+
+/* ===== RESOURCE GRID ===== */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+.resource-card {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.resource-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.resource-card:hover {
+    transform: translateY(-4px);
+    background: var(--surface-hover);
+    border-color: rgba(139, 92, 246, 0.35);
+    box-shadow: var(--shadow);
+}
+.resource-card:hover::before { opacity: 1; }
+
+.resource-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.resource-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+.resource-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+.resource-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+.resource-desc {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+.resource-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.resource-meta .stars {
+    color: #fbbf24;
+    font-weight: 700;
+}
+.resource-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.resource-link:hover { color: var(--primary-2); }
+
+/* Category colors */
+.cat-code .resource-icon { background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); }
+.cat-code .resource-tag { background: rgba(139, 92, 246, 0.15); color: #b7a8ff; }
+.cat-ai .resource-icon { background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); }
+.cat-ai .resource-tag { background: rgba(236, 72, 153, 0.15); color: #f9a8d4; }
+.cat-design .resource-icon { background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); }
+.cat-design .resource-tag { background: rgba(6, 182, 212, 0.15); color: #67e8f9; }
+.cat-learn .resource-icon { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); }
+.cat-learn .resource-tag { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+.cat-tool .resource-icon { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); }
+.cat-tool .resource-tag { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+.cat-news .resource-icon { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); }
+.cat-news .resource-tag { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+.cat-money .resource-icon { background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); }
+.cat-money .resource-tag { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
+.cat-life .resource-icon { background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.3); }
+.cat-life .resource-tag { background: rgba(236, 72, 153, 0.15); color: #f9a8d4; }
+
+/* ===== FEATURED HERO SECTION ===== */
+.featured-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+}
+.featured-main {
+    padding: 32px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.1));
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: calc(var(--radius) + 4px);
+    position: relative;
+    overflow: hidden;
+}
+.featured-main::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent);
+    border-radius: 50%;
+    z-index: 0;
+}
+.featured-main > * { position: relative; z-index: 1; }
+.featured-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--gradient);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+.featured-main h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+.featured-main p {
+    color: var(--text-dim);
+    font-size: 15px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    max-width: 500px;
+}
+.featured-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+.featured-features div {
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: center;
+}
+.featured-features div b {
+    display: block;
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 4px;
+    font-weight: 800;
+}
+
+.featured-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.side-card {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    flex: 1;
+    transition: all 0.25s;
+}
+.side-card:hover {
+    border-color: rgba(236, 72, 153, 0.3);
+    background: var(--surface-hover);
+}
+.side-card .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+.side-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.side-card p {
+    color: var(--text-dim);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ===== SUBMIT CTA ===== */
+.submit-cta {
+    margin: 60px 0 80px;
+    padding: 50px 40px;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    border-radius: calc(var(--radius) + 8px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.submit-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.15), transparent 60%);
+    pointer-events: none;
+}
+.submit-cta h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    position: relative;
+}
+.submit-cta p {
+    color: var(--text-dim);
+    font-size: 16px;
+    margin-bottom: 24px;
+    position: relative;
+}
+.cta-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 12px;
+    background: var(--gradient);
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+    transition: all 0.2s;
+    font-family: inherit;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.55);
+}
+.btn-ghost {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    color: var(--text);
+}
+.btn-ghost:hover {
+    background: var(--surface-hover);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    padding: 40px 0 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+footer p { margin: 6px 0; }
+footer a {
+    color: var(--primary);
+    text-decoration: none;
+    margin: 0 8px;
+}
+footer a:hover { color: var(--primary-2); }
+
+/* ===== MOBILE ===== */
+@media (max-width: 860px) {
+    .nav-links { display: none; }
+    .hero { padding: 50px 0 40px; }
+    h1 { font-size: 34px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .featured-row { grid-template-columns: 1fr; }
+    .featured-features { grid-template-columns: 1fr; }
+    .submit-cta { padding: 40px 24px; }
+    .submit-cta h2 { font-size: 24px; }
+    .resource-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<div class="orbs">
+    <div class="orb orb-p"></div>
+    <div class="orb orb-r"></div>
+    <div class="orb orb-c"></div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">
+            <div class="logo-icon">📡</div>
+            <div class="logo-text">Resource<span>Hub</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#hot">热门</a></li>
+            <li><a href="#ai">AI工具</a></li>
+            <li><a href="#code">开发</a></li>
+            <li><a href="#design">设计</a></li>
+            <li><a href="#learn">学习</a></li>
+            <li><a href="#tool">工具</a></li>
+            <li><a href="#submit">投递</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="container">
+        <div class="badge reveal">实时更新 · 精选聚合 · 每日推送</div>
+        <h1 class="reveal">
+            全网优质<span class="grad">资源聚合</span><br />
+            一站式发现与分享
+        </h1>
+        <p class="hero-sub reveal">
+            精选编程、AI、设计、学习、工具、资讯、副业、生活八大类资源，
+            每天更新，让好内容不再被错过。
+        </p>
+        <div class="search-box reveal">
+            <input type="text" id="searchInput" placeholder="搜索资源名称、描述、标签... 例如：GPT、前端、Figma、PDF" />
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="stats-row reveal">
+            <div class="stat"><div class="stat-num" data-target="240">0</div><div class="stat-label">精选资源</div></div>
+            <div class="stat"><div class="stat-num" data-target="8">0</div><div class="stat-label">分类频道</div></div>
+            <div class="stat"><div class="stat-num" data-target="24">0</div><div class="stat-label">每日新增</div></div>
+            <div class="stat"><div class="stat-num" data-target="100">0</div><div class="stat-label">社区贡献%</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED ===== -->
+<section id="hot">
+    <div class="container">
+        <div class="section-title reveal">
+            <h2>🔥 热门推荐</h2>
+            <p>本周精选 · 编辑推荐的优质内容</p>
+        </div>
+        <div class="featured-row reveal">
+            <a class="featured-main" href="#" onclick="event.preventDefault()">
+                <span class="featured-tag">⭐ 本周主打</span>
+                <h3>2026 最值得收藏的 AI 工具箱</h3>
+                <p>覆盖生成式 AI、图像视频模型、代码助手、Agent 开发、提示词工程的一站式汇总，持续更新。</p>
+                <div class="featured-features">
+                    <div><b>120+</b>精选工具</div>
+                    <div><b>48h</b>更新周期</div>
+                    <div><b>免费</b>开放访问</div>
+                </div>
+            </a>
+            <div class="featured-side">
+                <a class="side-card" href="#" onclick="event.preventDefault()">
+                    <div class="icon">💻</div>
+                    <h4>GitHub 热榜</h4>
+                    <p>跟踪 Trending 榜单，发现最新开源明星项目。</p>
+                </a>
+                <a class="side-card" href="#" onclick="event.preventDefault()">
+                    <div class="icon">🎨</div>
+                    <h4>设计灵感站</h4>
+                    <p>Dribbble / Behance 精选作品实时同步。</p>
+                </a>
+                <a class="side-card" href="#" onclick="event.preventDefault()">
+                    <div class="icon">📖</div>
+                    <h4>免费电子书</h4>
+                    <p>计算机、编程、商业类开源电子书籍汇总。</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CATEGORY FILTERS ===== -->
+<section id="categories">
+    <div class="container">
+        <div class="section-title reveal">
+            <h2>📂 全部分类</h2>
+            <p>点击分类按钮快速筛选 · 或用搜索框查找关键字</p>
+        </div>
+        <div class="category-filters reveal" id="categoryFilters">
+            <button class="filter-btn active" data-cat="all">🌐 全部</button>
+            <button class="filter-btn" data-cat="cat-ai">🤖 AI工具</button>
+            <button class="filter-btn" data-cat="cat-code">💻 编程开发</button>
+            <button class="filter-btn" data-cat="cat-design">🎨 设计创意</button>
+            <button class="filter-btn" data-cat="cat-learn">📚 学习文档</button>
+            <button class="filter-btn" data-cat="cat-tool">🛠️ 实用工具</button>
+            <button class="filter-btn" data-cat="cat-news">📰 资讯热点</button>
+            <button class="filter-btn" data-cat="cat-money">💰 副业变现</button>
+            <button class="filter-btn" data-cat="cat-life">🌿 生活休闲</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== RESOURCES ===== -->
+<section>
+    <div class="container">
+        <div class="resource-grid" id="resourceGrid"></div>
+    </div>
+</section>
+
+<!-- ===== SUBMIT CTA ===== -->
+<section id="submit">
+    <div class="container">
+        <div class="submit-cta reveal">
+            <h2>✉️ 你有好资源？欢迎投递！</h2>
+            <p>把你发现的好网站、好工具、好项目分享给大家，让更多人看到。</p>
+            <div class="cta-buttons">
+                <a class="btn" href="mailto:example@example.com">📬 提交推荐</a>
+                <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener">🐙 GitHub 合作</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="container">
+        <p><b style="color:var(--text)">📡 ResourceHub</b> · 综合资源聚合平台</p>
+        <p>一个致力于汇集全网优质内容的开放平台 · Built with HTML + CSS + JS</p>
+        <p style="margin-top:14px">
+            <a href="#hot">热门</a>·<a href="#categories">分类</a>·<a href="#submit">投递</a>
+        </p>
+        <p style="margin-top:10px; opacity:0.6;">© 2026 ResourceHub · All links go to their respective owners.</p>
+    </div>
+</footer>
+
+<script>
+// ============ DATA ============
+const resources = [
+    // AI工具
+    { cat: 'cat-ai', icon: '🤖', tag: 'AI 对话', title: 'ChatGPT', desc: 'OpenAI 推出的对话式大语言模型，支持 GPT-4、插件、图像生成。', url: '#', stars: '⭐ 超火' },
+    { cat: 'cat-ai', icon: '🎨', tag: 'AI 绘图', title: 'Midjourney', desc: '高质量图像生成工具，Discord 驱动，艺术家级输出。', url: '#', stars: '⭐ 顶级' },
+    { cat: 'cat-ai', icon: '💎', tag: '开源', title: 'Ollama', desc: '本地运行大模型的极简方案，支持 Llama、Mistral 等众多开源模型。', url: '#', stars: '⭐ 热门' },
+    { cat: 'cat-ai', icon: '🧠', tag: 'AI 编程', title: 'Cursor', desc: '基于 VSCode 的 AI 编程编辑器，支持大模型自动补全与代码重构。', url: '#', stars: '⭐ 推荐' },
+    { cat: 'cat-ai', icon: '🖼️', tag: 'AI 图像', title: 'Stable Diffusion', desc: '开源的扩散模型图像生成引擎，生态丰富，插件众多。', url: '#', stars: '⭐ 经典' },
+    { cat: 'cat-ai', icon: '📝', tag: 'AI 写作', title: 'Notion AI', desc: 'Notion 内置 AI 助手，帮助写作、总结、翻译、整理信息。', url: '#', stars: '⭐ 实用' },
+    { cat: 'cat-ai', icon: '🎥', tag: 'AI 视频', title: 'Sora / Runway', desc: '文生视频与视频编辑工具，让创作门槛大幅降低。', url: '#', stars: '⭐ 趋势' },
+
+    // 编程开发
+    { cat: 'cat-code', icon: '📚', tag: '文档', title: 'MDN Web Docs', desc: 'Mozilla 维护的权威前端开发文档，涵盖 HTML、CSS、JavaScript 与 Web API。', url: '#', stars: '⭐ 必备' },
+    { cat: 'cat-code', icon: '⚡', tag: '前端', title: 'Vite', desc: '极速前端构建工具，热更新毫秒级响应，支持 Vue / React 多框架。', url: '#', stars: '⭐ 推荐' },
+    { cat: 'cat-code', icon: '🎯', tag: '框架', title: 'React', desc: 'Facebook 推出的声明式组件化前端库，生态最成熟。', url: '#', stars: '⭐ 主流' },
+    { cat: 'cat-code', icon: '🐍', tag: 'Python', title: 'PyPI', desc: 'Python 官方包管理仓库，海量第三方库一键安装。', url: '#', stars: '⭐ 官方' },
+    { cat: 'cat-code', icon: '🎓', tag: '教程', title: 'freeCodeCamp', desc: '免费全栈编程学习平台，从 HTML 到数据科学的完整路径。', url: '#', stars: '⭐ 免费' },
+    { cat: 'cat-code', icon: '🗂️', tag: '算法', title: 'LeetCode', desc: '经典算法题训练平台，全球程序员面试必备。', url: '#', stars: '⭐ 题库' },
+    { cat: 'cat-code', icon: '📋', tag: '面试', title: 'Interviewing.io', desc: '匿名技术面试模拟平台，工程师能力验证与提升。', url: '#', stars: '⭐ 推荐' },
+
+    // 设计创意
+    { cat: 'cat-design', icon: '✨', tag: 'UI设计', title: 'Figma', desc: '基于浏览器的协同 UI 设计工具，团队实时协作，插件生态强大。', url: '#', stars: '⭐ 主流' },
+    { cat: 'cat-design', icon: '🎨', tag: '灵感', title: 'Dribbble', desc: '全球设计师作品社区，提供 UI/UX、插画、品牌设计灵感。', url: '#', stars: '⭐ 灵感' },
+    { cat: 'cat-design', icon: '📐', tag: '图标', title: 'Iconify', desc: '超过 20 万个开源图标的统一平台，支持任意框架。', url: '#', stars: '⭐ 免费' },
+    { cat: 'cat-design', icon: '🌈', tag: '配色', title: 'Coolors', desc: '在线配色工具，一键生成五色板，适合设计师与前端。', url: '#', stars: '⭐ 实用' },
+    { cat: 'cat-design', icon: '🖼️', tag: '图库', title: 'Unsplash', desc: '高质量免费图片网站，CC0 协议，商用免费。', url: '#', stars: '⭐ 图库' },
+    { cat: 'cat-design', icon: '🎬', tag: '动效', title: 'LottieFiles', desc: 'JSON 格式轻量级动画资源库，Web/APP 集成方便。', url: '#', stars: '⭐ 动效' },
+
+    // 学习文档
+    { cat: 'cat-learn', icon: '📖', tag: '教程', title: '菜鸟教程', desc: '中文编程入门教程，覆盖从 HTML 到 Python 的广泛主题。', url: '#', stars: '⭐ 入门' },
+    { cat: 'cat-learn', icon: '🎓', tag: '课程', title: 'Coursera', desc: '名校在线课程平台，斯坦福、耶鲁、北大等精品课。', url: '#', stars: '⭐ 精品' },
+    { cat: 'cat-learn', icon: '💡', tag: '编程', title: 'The Odin Project', desc: '免费全栈开发学习路径，项目驱动，适合自学者。', url: '#', stars: '⭐ 推荐' },
+    { cat: 'cat-learn', icon: '📝', tag: '语言', title: 'Duolingo', desc: '游戏化语言学习 App，40+ 种语言，寓教于乐。', url: '#', stars: '⭐ 趣味' },
+    { cat: 'cat-learn', icon: '🧮', tag: '数学', title: 'Khan Academy', desc: '可汗学院，免费数学、科学、经济等全学科视频课程。', url: '#', stars: '⭐ 免费' },
+    { cat: 'cat-learn', icon: '📺', tag: '视频', title: 'B 站学习区', desc: '国内最大中文视频学习社区，从小学到大学课程全覆盖。', url: '#', stars: '⭐ 中文' },
+
+    // 实用工具
+    { cat: 'cat-tool', icon: '🔧', tag: '在线', title: 'TinyPNG', desc: '智能 PNG / JPEG 压缩工具，大幅减小体积不损画质。', url: '#', stars: '⭐ 实用' },
+    { cat: 'cat-tool', icon: '📋', tag: '效率', title: 'Notion', desc: '全能笔记工具，支持数据库、看板、日历、团队协作。', url: '#', stars: '⭐ 必备' },
+    { cat: 'cat-tool', icon: '🌐', tag: '浏览器', title: 'Tampermonkey', desc: '浏览器用户脚本管理器，解锁各类网页增强功能。', url: '#', stars: '⭐ 插件' },
+    { cat: 'cat-tool', icon: '☁️', tag: '云存储', title: 'GitHub', desc: '全球最大开源代码托管平台，开发者的必备基础设施。', url: '#', stars: '⭐ 核心' },
+    { cat: 'cat-tool', icon: '🔐', tag: '密码', title: 'Bitwarden', desc: '开源免费密码管理器，跨平台同步，比商业方案更安全。', url: '#', stars: '⭐ 推荐' },
+    { cat: 'cat-tool', icon: '📤', tag: '传输', title: '文叔叔 / 奶牛快传', desc: '无注册大文件传输服务，临时分享文件超方便。', url: '#', stars: '⭐ 实用' },
+    { cat: 'cat-tool', icon: '✂️', tag: '截图', title: 'Snipaste', desc: '强大的截图贴图工具，F1 截图、F3 贴图，开发者必备。', url: '#', stars: '⭐ 必备' },
+
+    // 资讯热点
+    { cat: 'cat-news', icon: '📰', tag: '科技', title: 'Hacker News', desc: '硅谷技术圈风向标，最前沿的技术讨论与创业资讯。', url: '#', stars: '⭐ 全球' },
+    { cat: 'cat-news', icon: '🐦', tag: '热点', title: 'Product Hunt', desc: '每日新产品发现社区，最新 App / SaaS / 工具首发地。', url: '#', stars: '⭐ 趋势' },
+    { cat: 'cat-news', icon: '📊', tag: '中文', title: '少数派', desc: '中文效率工具与数字生活社区，高性价比产品推荐。', url: '#', stars: '⭐ 中文' },
+    { cat: 'cat-news', icon: '🧪', tag: '前沿', title: 'arXiv', desc: '康奈尔大学运营的开放学术论文预印本平台，AI 论文必读。', url: '#', stars: '⭐ 学术' },
+    { cat: 'cat-news', icon: '📱', tag: '信息', title: 'InfoQ', desc: '面向技术人的新闻、专题与大会内容平台。', url: '#', stars: '⭐ 专业' },
+    { cat: 'cat-news', icon: '📝', tag: '周刊', title: '阮一峰的网络日志', desc: '中文互联网最稳定的科技周刊，每周六更新。', url: '#', stars: '⭐ 经典' },
+
+    // 副业变现
+    { cat: 'cat-money', icon: '💼', tag: '兼职', title: 'Upwork', desc: '全球最大远程工作平台，接海外客户订单赚取美元收入。', url: '#', stars: '⭐ 海外' },
+    { cat: 'cat-money', icon: '🎨', tag: '售卖', title: 'Envato Market', desc: '主题、模板、插件、字体等数字产品售卖市场。', url: '#', stars: '⭐ 被动' },
+    { cat: 'cat-money', icon: '💰', tag: '调查', title: '用户研究平台', desc: '用户访谈、问卷、产品测试类平台，闲置时间可变现。', url: '#', stars: '⭐ 轻量' },
+    { cat: 'cat-money', icon: '📦', tag: '电商', title: 'Shopify', desc: '独立站搭建平台，一件代发 / 数字产品销售全流程。', url: '#', stars: '⭐ 完整' },
+    { cat: 'cat-money', icon: '🎬', tag: '创作', title: 'YouTube / B 站', desc: '视频内容创作平台，长期主义的内容创业选择。', url: '#', stars: '⭐ 长期' },
+    { cat: 'cat-money', icon: '📈', tag: '量化', title: 'TradingView', desc: '全球顶级金融图表与社区平台，量化交易者常用。', url: '#', stars: '⭐ 专业' },
+
+    // 生活休闲
+    { cat: 'cat-life', icon: '🎵', tag: '音乐', title: '网易云音乐', desc: '国内主流音乐平台，歌单社区丰富，个性化推荐优秀。', url: '#', stars: '⭐ 日常' },
+    { cat: 'cat-life', icon: '🎬', tag: '影视', title: '豆瓣', desc: '中文社区电影、书籍、音乐评分与评论平台。', url: '#', stars: '⭐ 社区' },
+    { cat: 'cat-life', icon: '📷', tag: '摄影', title: '500px', desc: '高质量摄影作品社区，激发视觉灵感。', url: '#', stars: '⭐ 视觉' },
+    { cat: 'cat-life', icon: '🏃', tag: '健康', title: 'Keep', desc: '运动健身课程平台，居家锻炼不用愁。', url: '#', stars: '⭐ 实用' },
+    { cat: 'cat-life', icon: '🍳', tag: '美食', title: '下厨房', desc: '中文菜谱社区，千万用户分享的家常菜谱。', url: '#', stars: '⭐ 家常' },
+    { cat: 'cat-life', icon: '🌍', tag: '旅行', title: '穷游网', desc: '高性价比自助游攻略社区，省钱玩遍全球。', url: '#', stars: '⭐ 攻略' },
+];
+
+// ============ RENDER ============
+const grid = document.getElementById('resourceGrid');
+
+function render(cat = 'all', keyword = '') {
+    const kw = keyword.trim().toLowerCase();
+    const list = resources.filter(r => {
+        const catOk = cat === 'all' || r.cat === cat;
+        const kwOk = !kw || r.title.toLowerCase().includes(kw) || r.desc.toLowerCase().includes(kw) || r.tag.toLowerCase().includes(kw);
+        return catOk && kwOk;
+    });
+    if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-dim);">
+            <div style="font-size:48px;margin-bottom:12px;">🔍</div>
+            <div style="font-size:16px;">没有找到匹配的资源，试试其他关键字？</div>
+        </div>`;
+        return;
+    }
+    grid.innerHTML = list.map(r => `
+        <div class="resource-card ${r.cat}" onclick="window.open('${r.url}','_blank')">
+            <div class="resource-header">
+                <div class="resource-icon">${r.icon}</div>
+                <div class="resource-tag">${r.tag}</div>
+            </div>
+            <div class="resource-title">${r.title}</div>
+            <div class="resource-desc">${r.desc}</div>
+            <div class="resource-meta">
+                <span class="stars">${r.stars}</span>
+                <a class="resource-link" href="${r.url}" onclick="event.stopPropagation()" target="_blank" rel="noopener">前往 →</a>
+            </div>
+        </div>
+    `).join('');
+}
+render();
+
+// ============ FILTER BTN ============
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.cat, document.getElementById('searchInput').value);
+    });
+});
+
+// ============ SEARCH ============
+const input = document.getElementById('searchInput');
+let searchTimer = null;
+input.addEventListener('input', (e) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        const active = document.querySelector('.filter-btn.active');
+        render(active ? active.dataset.cat : 'all', e.target.value);
+    }, 150);
+});
+
+// ============ STATS COUNTER ============
+const counters = document.querySelectorAll('.stat-num');
+const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseInt(el.dataset.target, 10);
+            let cur = 0;
+            const step = Math.max(1, Math.ceil(target / 40));
+            const t = setInterval(() => {
+                cur += step;
+                if (cur >= target) { cur = target; clearInterval(t); }
+                el.textContent = cur;
+            }, 30);
+            counterObs.unobserve(el);
+        }
+    });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObs.observe(c));
+
+// ============ SCROLL REVEAL ============
+const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObs.unobserve(entry.target); }
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+</script>
+
+</body>
+</html>
